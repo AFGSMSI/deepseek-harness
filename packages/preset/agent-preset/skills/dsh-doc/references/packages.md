@@ -274,6 +274,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@deepseek-ai/dsh-im-connector` | no | IM bots created at run time: platform registration, bot records and secrets, adapter lifecycle and admission rules |
 | `@deepseek-ai/dsh-im-connector-lark` | no | Feishu / Lark bots for the IM connector: the lark platform, QR-code app registration and readiness checks |
 | `@deepseek-ai/dsh-im-connector-qq` | no | QQ official bots for the IM connector: the qq platform, QR-code bot binding and credential checks |
+| `@deepseek-ai/dsh-im-connector-wechat` | no | Personal WeChat bots for the IM connector: the wechat platform, QR-code login and readiness checks |
 | `@deepseek-ai/dsh-im-session-commands` | yes | Slash-command handling at the head of the dsh-im message waterfall |
 | `@deepseek-ai/dsh-im-telegram-store` | no | Durable session storage of the Telegram IM adapter: authorization keys as credential records, update cursors and caches in a storage domain |
 | `@deepseek-ai/dsh-llm-mock` | yes | Keyless mock model route that answers every call with fixed text |

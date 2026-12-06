@@ -6452,6 +6452,7 @@ These load from a `cordis.yml` entry with no `config:` block; they declare no co
 | `@deepseek-ai/dsh-im-connector` | `im` · `satori` · `storageDomain` · `credentials` | [`packages/experimental/im-connector/src/index.ts`](../packages/experimental/im-connector/src/index.ts) |
 | `@deepseek-ai/dsh-im-connector-lark` | `imConnector` · `http` | [`packages/experimental/im-connector-lark/src/index.ts`](../packages/experimental/im-connector-lark/src/index.ts) |
 | `@deepseek-ai/dsh-im-connector-qq` | `imConnector` · `http` | [`packages/experimental/im-connector-qq/src/index.ts`](../packages/experimental/im-connector-qq/src/index.ts) |
+| `@deepseek-ai/dsh-im-connector-wechat` | `imConnector` · `http` | [`packages/experimental/im-connector-wechat/src/index.ts`](../packages/experimental/im-connector-wechat/src/index.ts) |
 | `@deepseek-ai/dsh-im-telegram-store` | `credentials` · `storageDomain` | [`packages/experimental/im-telegram-store/src/index.ts`](../packages/experimental/im-telegram-store/src/index.ts) |
 | `@deepseek-ai/dsh-llm` | — | [`packages/llm/llm/src/index.ts`](../packages/llm/llm/src/index.ts) |
 | `@deepseek-ai/dsh-lsp` | — | [`packages/lsp/lsp/src/index.ts`](../packages/lsp/lsp/src/index.ts) |

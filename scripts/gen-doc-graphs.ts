@@ -173,7 +173,7 @@ const SERVICE_ROLES: ServiceRole[] = [
     pkg: 'im-connector',
     title: 'Run-time IM bots',
     mode: 'service',
-    consumers: ['im-connector-lark', 'im-connector-qq', 'client-ui-im-connector'],
+    consumers: ['im-connector-lark', 'im-connector-qq', 'im-connector-wechat', 'client-ui-im-connector'],
     note: 'Owns bot records and secrets, runs each enabled bot as an adapter under its platform plugin, and provides its admission rule.',
   },
   {
