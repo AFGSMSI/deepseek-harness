@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "WeChat ボット",
+    "description": "WeChat ClawBot プラグインで QR コードをスキャンして個人用 WeChat ボットを作成し、IM コネクタで実行して、トークンがまだ受け入れられるかを確認します。"
+  }
+}

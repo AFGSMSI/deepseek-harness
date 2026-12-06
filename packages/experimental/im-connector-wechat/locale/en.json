@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "WeChat bots",
+    "description": "Create a personal WeChat bot by scanning a QR code with the WeChat ClawBot plugin, run each one through the IM connector, and check whether its token is still accepted."
+  }
+}

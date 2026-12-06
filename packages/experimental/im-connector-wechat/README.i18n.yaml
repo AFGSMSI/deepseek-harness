@@ -1,0 +1,49 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/experimental/im-connector-wechat/README.md
+/:
+  en: 4bb7dc80532f5e03
+  zh: 66410e10601563b7
+/deepseek-ai-dsh-im-connector-wechat:
+  en: 3170abeeb5f073c8
+  zh: b4dd229437bc7468
+/deepseek-ai-dsh-im-connector-wechat/summary:
+  en: 881bf5521187ccb2
+  zh: fc947bf1aab4867d
+/deepseek-ai-dsh-im-connector-wechat/table-of-contents:
+  en: 65663b0d5dfa1600
+  zh: 4ebceb2533647b32
+/deepseek-ai-dsh-im-connector-wechat/use-this-package:
+  en: b53683673c026891
+  zh: 7b532ea710488c32
+/deepseek-ai-dsh-im-connector-wechat/use-this-package/bot-options:
+  en: 5f8126b75358fadb
+  zh: c6bc3c42c1caec99
+/deepseek-ai-dsh-im-connector-wechat/use-this-package/create-a-bot-by-scanning:
+  en: 80891ac8c1be048e
+  zh: 958292c649a81f11
+/deepseek-ai-dsh-im-connector-wechat/use-this-package/check-readiness:
+  en: 11a1be820b4846f3
+  zh: d174e4f55b76df85
+/deepseek-ai-dsh-im-connector-wechat/understand-the-implementation:
+  en: 9080f1f75f7f33e8
+  zh: 38ece7f9652afe72
+/deepseek-ai-dsh-im-connector-wechat/understand-the-implementation/source-map:
+  en: 71ac61fcb14d95d2
+  zh: e1c486001303a434
+/deepseek-ai-dsh-im-connector-wechat/further-exploration:
+  en: c1e12f909b027b4b
+  zh: 0abfc0224b8ae506
+/deepseek-ai-dsh-im-connector-wechat/model-experience:
+  en: 6b2c562d94327c24
+  zh: 57a94614fa597f66
+/deepseek-ai-dsh-im-connector-wechat/model-experience/kv-cache-effect:
+  en: 0e8d5f4fc700adf7
+  zh: b0ba0f1e764667f8
+/deepseek-ai-dsh-im-connector-wechat/known-limitations-and-deferred-work:
+  en: f7ff72a2a7131277
+  zh: 9e6aee9f011bdab1
+/deepseek-ai-dsh-im-connector-wechat/known-limitations-and-deferred-work/dev-note:
+  en: a286cca8f96a03ea
+  zh: 285284e766ef99ba

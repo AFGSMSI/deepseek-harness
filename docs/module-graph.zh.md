@@ -357,6 +357,7 @@ flowchart TD
     pkg_im_connector["im-connector"]
     pkg_im_connector_lark["im-connector-lark"]
     pkg_im_connector_qq["im-connector-qq"]
+    pkg_im_connector_wechat["im-connector-wechat"]
     pkg_im_session_commands["im-session-commands"]
     pkg_im_telegram_store["im-telegram-store"]
     pkg_llm_mock["llm-mock"]
@@ -1665,6 +1666,7 @@ flowchart TD
   pkg_hooks_claude_code --> pkg_working_directory
   pkg_im_connector_lark --> pkg_im_connector
   pkg_im_connector_qq --> pkg_im_connector
+  pkg_im_connector_wechat --> pkg_im_connector
   pkg_tool_ralph --> pkg_agent
   pkg_tool_ralph --> pkg_error
   pkg_tool_ralph --> pkg_llm
@@ -2217,6 +2219,7 @@ flowchart TD
 | [`hooks-claude-code`](../packages/experimental/hooks-claude-code) | `experimental` | [`agent`](../packages/core/agent), [`hook-protocol`](../packages/experimental/hook-protocol), [`llm`](../packages/llm/llm), [`session`](../packages/core/session), [`subagent`](../packages/subagent/subagent), [`tools`](../packages/core/tools), [`working-directory`](../packages/session/working-directory) |
 | [`im-connector-lark`](../packages/experimental/im-connector-lark) | `experimental` | [`im-connector`](../packages/experimental/im-connector) |
 | [`im-connector-qq`](../packages/experimental/im-connector-qq) | `experimental` | [`im-connector`](../packages/experimental/im-connector) |
+| [`im-connector-wechat`](../packages/experimental/im-connector-wechat) | `experimental` | [`im-connector`](../packages/experimental/im-connector) |
 | [`tool-ralph`](../packages/experimental/tool-ralph) | `experimental` | [`agent`](../packages/core/agent), [`error`](../packages/util/error), [`llm`](../packages/llm/llm), [`subagent`](../packages/subagent/subagent), [`system-prompt`](../packages/core/system-prompt), [`tools`](../packages/core/tools), [`workflow`](../packages/workflow/workflow) |
 | [`creation-recommendations`](../packages/extensions/creation-recommendations) | `extensions` | [`llm`](../packages/llm/llm), [`plugin-manager`](../packages/boot/plugin-manager), [`session`](../packages/core/session), [`skill`](../packages/skill/skill), [`tools`](../packages/core/tools) |
 | [`plugin-recommendations`](../packages/extensions/plugin-recommendations) | `extensions` | [`app-boot`](../packages/boot/app-boot), [`llm`](../packages/llm/llm), [`plugin-manager`](../packages/boot/plugin-manager), [`skill`](../packages/skill/skill), [`typert-protocol`](../packages/typert/protocol) |

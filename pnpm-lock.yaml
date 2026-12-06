@@ -13421,6 +13421,9 @@ importers:
       '@deepseek-ai/cordis-plugin-im-adapter-qq':
         specifier: workspace:~
         version: link:../../../vendor/im/adapter-qq
+      '@deepseek-ai/cordis-plugin-im-adapter-wechat':
+        specifier: workspace:~
+        version: link:../../../vendor/im/adapter-wechat
       '@deepseek-ai/cordis-plugin-im-core':
         specifier: workspace:~
         version: link:../../../vendor/im/core
@@ -13442,6 +13445,9 @@ importers:
       '@deepseek-ai/dsh-im-connector-qq':
         specifier: workspace:*
         version: link:../im-connector-qq
+      '@deepseek-ai/dsh-im-connector-wechat':
+        specifier: workspace:*
+        version: link:../im-connector-wechat
       '@deepseek-ai/dsh-im-session-commands':
         specifier: workspace:*
         version: link:../im-session-commands
@@ -13614,6 +13620,25 @@ importers:
       '@deepseek-ai/dsh-storage-domain':
         specifier: workspace:*
         version: link:../../storage/storage-domain
+
+  packages/experimental/im-connector-wechat:
+    dependencies:
+      '@deepseek-ai/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+    devDependencies:
+      '@deepseek-ai/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@deepseek-ai/cordis-plugin-http':
+        specifier: workspace:~
+        version: link:../../../vendor/http
+      '@deepseek-ai/cordis-plugin-im-adapter-wechat':
+        specifier: workspace:~
+        version: link:../../../vendor/im/adapter-wechat
+      '@deepseek-ai/dsh-im-connector':
+        specifier: workspace:*
+        version: link:../im-connector
 
   packages/experimental/im-session-commands:
     dependencies:
@@ -24466,6 +24491,28 @@ importers:
       '@mtcute/wasm':
         specifier: ^0.32.6
         version: 0.32.8
+    devDependencies:
+      '@deepseek-ai/cordis':
+        specifier: workspace:~
+        version: link:../../cordis
+      '@deepseek-ai/cordis-plugin-http':
+        specifier: workspace:~
+        version: link:../../http
+      '@deepseek-ai/cordis-plugin-im-core':
+        specifier: workspace:~
+        version: link:../core
+      '@deepseek-ai/cordis-plugin-im-markdown':
+        specifier: workspace:~
+        version: link:../markdown
+      '@deepseek-ai/satori-element':
+        specifier: workspace:~
+        version: link:../element
+
+  vendor/im/adapter-wechat:
+    dependencies:
+      '@deepseek-ai/schemastery':
+        specifier: link:../../schemastery
+        version: link:../../schemastery
     devDependencies:
       '@deepseek-ai/cordis':
         specifier: workspace:~

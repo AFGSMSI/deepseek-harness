@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Bots de WeChat",
+    "description": "Crea un bot personal de WeChat escaneando un código QR con el complemento WeChat ClawBot, ejecuta cada uno mediante el conector IM y comprueba si su token sigue siendo aceptado."
+  }
+}
