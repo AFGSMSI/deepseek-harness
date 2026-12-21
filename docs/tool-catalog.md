@@ -17,6 +17,7 @@ This table connects model-visible tool names to the plugin package and service s
 | --- | --- | --- | --- | --- | --- |
 | `@deepseek-ai/dsh-im` | `im_history`, `im_members`, `im_read`, `im_read_file`, `im_read_image`, `im_reply`, `im_send`, `im_send_file` | `ctx.tools`, `ctx.im`, `ctx.systemPrompt`, `ctx.fs + ctx.workingDirectory (im_send_file)` | `tool/call`, `IM send receipts for publication`, `tool/result` | - | Read messages, history pages, and the media of the chats the caller may use, explicitly publish markdown messages, replies, or files, and read one image or one file of a message. `tools.readOnly` registers only the reads. Assistant output remains private unless the session streams replies; uncertain sends are never automatically repeated. |
 | `@deepseek-ai/dsh-tool-session-control` | `session_send_message` | `ctx.tools`, `ctx.sessionController`, `ctx.workspaceRegistry`, `a calling Agent` | `tool/call`, `agent/inbox/spliced in the recipient`, `tool/result` | - | The dsh-web-app bundle mounts this package on a disabled row; the Web Session controller activates each target. |
+| `@deepseek-ai/dsh-tool-compact` | `compact_context` | `ctx.tools`, `ctx.compaction`, `ctx.tokenMeter`, `ctx.llm`, `a calling Agent` | `tool/call`, `compaction/start + compaction/summary + compaction/end with owner current-turn`, `tool/result`, `user/message pressure reminder while remind is true` | - | compact_context compacts only when the latest routed request reaches thresholdRatio of the declared context window (or force is true), and it runs inside the open turn instead of waiting for idle. With remind enabled, one notice per turn tells the model when usage reaches the threshold. |
 | `@deepseek-ai/dsh-plugin-manager` | `plugin_manager` | `ctx.tools`, `ctx.pluginManager`, `ctx.sandboxPolicy` | `tool/call`, `tool/result`, `user/message` | - | - |
 | `@deepseek-ai/dsh-plugin-market` | `plugin_market` | `ctx.tools`, `ctx.pluginMarket` | `tool/call`, `tool/result` | - | - |
 | `@deepseek-ai/dsh-mcp-resources` | `list_mcp_resource_templates`, `list_mcp_resources`, `read_mcp_resource` | `ctx.tools`, `ctx.mcpResources` | `tool/call`, `tool/result` | - | - |
@@ -301,6 +302,30 @@ Send a message to an independent session. Use this tool only when the user expli
 Source: [`packages/session/tool-session-control/src/index.ts`](../packages/session/tool-session-control/src/index.ts)
 
 The dsh-web-app bundle mounts this package on a disabled row; the Web Session controller activates each target.
+
+<a id="deepseek-aidsh-tool-compact"></a>
+
+## `@deepseek-ai/dsh-tool-compact`
+
+### `compact_context`
+
+Condense older conversation history into a summary checkpoint to free context. Call it when a context-pressure notice reports usage at or above the compact_context threshold, or before work that will add a lot of context. Below the threshold the call is skipped unless force is true. Reports context usage before and after.
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "force": {
+      "type": "boolean",
+      "description": "Compact even when context usage is below thresholdRatio."
+    }
+  }
+}
+```
+
+Source: [`packages/compaction/tool-compact/src/index.ts`](../packages/compaction/tool-compact/src/index.ts)
+
+compact_context compacts only when the latest routed request reaches thresholdRatio of the declared context window (or force is true), and it runs inside the open turn instead of waiting for idle. With remind enabled, one notice per turn tells the model when usage reaches the threshold.
 
 <a id="deepseek-aidsh-plugin-manager"></a>
 

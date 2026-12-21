@@ -738,6 +738,13 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
         returns: 'the appended event seqs, summary, replaced range, and token accounting.',
         throws: ['when compaction is active or the range is missing, reversed, or unbalanced.'],
       },
+      {
+        signature: 'compactWithinTurn( agent: CompactionAgentContext, signal: AbortSignal, ): Promise<CompactionResult | null>',
+        description: 'Explicitly compact one useful balanced range of the open turn\'s history now, regardless of automatic pressure thresholds. Unlike compactNow, it runs while the agent is active: a model-facing tool calls it between its own tool call and result, so the open step that requested it stays outside the selected range, and surface nodes appended outside that span while the summary runs do not invalidate the result. The bracket is written inside the open turn as a `current-turn` owner, never as a standalone marker pair, and no durability checkpoint is requested.\n\nThe default implementation applies the automatic pressure policy through compactIfNeeded, so it honors the backend\'s own threshold and returns `null` below it. A backend that can reduce history below that threshold overrides this operation.',
+        parameters: [{ name: 'agent', description: 'active agent whose open turn owns the compaction bracket.' }, { name: 'signal', description: 'cancellation scoped to this compaction request.' }],
+        returns: 'the compaction result, or `null` when no safe useful range exists.',
+        throws: ['{@link ManualCompactionError} with code `busy` while another compaction is active; a changed selected span, a summarization or shrink failure, a commit failure, or an aborted request propagates its own error. Failed attempts remain visible in the log.'],
+      },
     ],
   },
   {

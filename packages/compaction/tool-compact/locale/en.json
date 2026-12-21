@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Compact context tool",
+    "description": "Lets the model condense older history into a summary checkpoint once context usage reaches a configured ratio."
+  }
+}

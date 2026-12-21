@@ -21,6 +21,7 @@
 | --- | --- | --- | --- | --- | --- |
 | `@deepseek-ai/dsh-im` | `im_history`, `im_members`, `im_read`, `im_read_file`, `im_read_image`, `im_reply`, `im_send`, `im_send_file` | `ctx.tools`, `ctx.im`, `ctx.systemPrompt`, `ctx.fs + ctx.workingDirectory (im_send_file)` | `tool/call`, `IM send receipts for publication`, `tool/result` | - | 读取调用方可使用的聊天中的消息、历史页与媒体，显式发布 markdown 消息、回复或文件，并读取消息中的一张图片或一个文件。`tools.readOnly` 只注册读取工具。除非会话以流式方式回复，否则助手输出保持私有；结果不确定的发送绝不会自动重试。 |
 | `@deepseek-ai/dsh-tool-session-control` | `session_send_message` | `ctx.tools`、`ctx.sessionController`、`ctx.workspaceRegistry`、调用 Agent | `tool/call`、接收方的 `agent/inbox/spliced`、`tool/result` | - | dsh-web-app bundle 以禁用行挂载本包；Web Session controller 负责激活每个目标。 |
+| `@deepseek-ai/dsh-tool-compact` | `compact_context` | `ctx.tools`、`ctx.compaction`、`ctx.tokenMeter`、`ctx.llm`、调用 Agent | `tool/call`、归属为 current-turn 的 `compaction/start` + `compaction/summary` + `compaction/end`、`tool/result`、remind 为 true 时的 `user/message` 压力提醒 | - | compact_context 仅在最近一次路由请求达到声明上下文窗口的 thresholdRatio 时（或 force 为 true 时）才压缩，并且它在打开的轮次内运行，而不是等待空闲。启用 remind 后，每轮一条通知会在用量达到阈值时告知模型。 |
 | `@deepseek-ai/dsh-plugin-manager` | `plugin_manager` | `ctx.tools`, `ctx.pluginManager`, `ctx.sandboxPolicy` | `tool/call`, `tool/result`, `user/message` | - | - |
 | `@deepseek-ai/dsh-plugin-market` | `plugin_market` | `ctx.tools`, `ctx.pluginMarket` | `tool/call`, `tool/result` | - | - |
 | `@deepseek-ai/dsh-mcp-resources` | `list_mcp_resource_templates`, `list_mcp_resources`, `read_mcp_resource` | `ctx.tools`, `ctx.mcpResources` | `tool/call`, `tool/result` | - | - |
@@ -305,6 +306,30 @@
 来源：[`packages/session/tool-session-control/src/index.ts`](../packages/session/tool-session-control/src/index.ts)
 
 dsh-web-app bundle 以禁用行挂载本包；Web Session controller 负责激活每个目标。
+
+<a id="deepseek-aidsh-tool-compact"></a>
+
+## `@deepseek-ai/dsh-tool-compact`
+
+### `compact_context`
+
+把较早的对话历史压缩为一条摘要检查点以释放上下文。当上下文压力通知报告用量达到或超过 compact_context 阈值时，或在即将添加大量上下文的工作之前调用。低于阈值时调用会被跳过，除非 force 为 true。报告压缩前后的上下文用量。
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "force": {
+      "type": "boolean",
+      "description": "Compact even when context usage is below thresholdRatio."
+    }
+  }
+}
+```
+
+来源：[`packages/compaction/tool-compact/src/index.ts`](../packages/compaction/tool-compact/src/index.ts)
+
+compact_context 仅在最近一次路由请求达到声明上下文窗口的 thresholdRatio 时（或 force 为 true 时）才压缩，并且它在打开的轮次内运行，而不是等待空闲。启用 remind 后，每轮一条通知会在用量达到阈值时告知模型。
 
 <a id="deepseek-aidsh-plugin-manager"></a>
 

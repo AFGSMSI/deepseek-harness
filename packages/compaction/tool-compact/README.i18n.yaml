@@ -1,0 +1,67 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/compaction/tool-compact/README.md
+/:
+  en: 30764e7621be15f1
+  zh: 6135a437ce5f4a98
+/deepseek-ai-dsh-tool-compact:
+  en: 2d5dda7a67ac564a
+  zh: 230860c07b47d400
+/deepseek-ai-dsh-tool-compact/summary:
+  en: ee90c29816acb121
+  zh: 6e5c97fbea04e58c
+/deepseek-ai-dsh-tool-compact/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: f14f34fce35a8d90
+/deepseek-ai-dsh-tool-compact/use-this-package:
+  en: 5d8bad99db811b92
+  zh: 840109d5027b879b
+/deepseek-ai-dsh-tool-compact/use-this-package/tool-behavior:
+  en: 190ff24bf384e70b
+  zh: 25c578b6bd758d80
+/deepseek-ai-dsh-tool-compact/use-this-package/pressure-reminder:
+  en: 1ab7bc6dc5af5ed7
+  zh: d86c583128548647
+/deepseek-ai-dsh-tool-compact/use-this-package/composing-the-tool:
+  en: 84d5fd0ac3041604
+  zh: d2974aa5d85ec39c
+/deepseek-ai-dsh-tool-compact/use-this-package/configuration:
+  en: 3d8c742a42b57f74
+  zh: abbb1d80dfca1445
+/deepseek-ai-dsh-tool-compact/understand-the-implementation:
+  en: 893e6028ae9b9467
+  zh: 977735474ec1671c
+/deepseek-ai-dsh-tool-compact/understand-the-implementation/design-philosophy:
+  en: 6398b26b5a5b99d5
+  zh: 17c2becb759f09a8
+/deepseek-ai-dsh-tool-compact/understand-the-implementation/measurement:
+  en: ed1c97ea3e9818d0
+  zh: e272418558e78a10
+/deepseek-ai-dsh-tool-compact/understand-the-implementation/source-map:
+  en: 907dddb713a0c697
+  zh: 723d4a9dc1ade167
+/deepseek-ai-dsh-tool-compact/further-exploration:
+  en: 7177d74271ea105f
+  zh: 20a6c645251d38ed
+/deepseek-ai-dsh-tool-compact/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/deepseek-ai-dsh-tool-compact/model-experience/compact-context-and-the-pressure-reminder:
+  en: 317053f3e5854231
+  zh: f495c38902cd0a35
+/deepseek-ai-dsh-tool-compact/model-experience/compact-context-and-the-pressure-reminder/what-the-model-sees:
+  en: 4bdb2aa0c20cce78
+  zh: d2050259a9245831
+/deepseek-ai-dsh-tool-compact/model-experience/compact-context-and-the-pressure-reminder/token-effect:
+  en: 237d3f8a3605dde5
+  zh: fed3f89e9d436d0f
+/deepseek-ai-dsh-tool-compact/model-experience/compact-context-and-the-pressure-reminder/kv-cache-effect:
+  en: 5839aa811abd4199
+  zh: e4d999ffdf2a2d92
+/deepseek-ai-dsh-tool-compact/known-limitations-and-deferred-work:
+  en: b4d5329390f8ce0b
+  zh: 8c6b44d1fd24cd26
+/deepseek-ai-dsh-tool-compact/known-limitations-and-deferred-work/dev-note:
+  en: a1784c2f956d3d30
+  zh: 255538213268b409

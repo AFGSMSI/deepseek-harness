@@ -29,7 +29,7 @@ Decide first what you need. The shipped backend plus the `/compact` command give
 
 ### When to choose it
 
-Choose `dsh-compaction-basic` when a model-written summary fits your needs: you get condensation automatically as the conversation grows, and on demand through `dsh-command-compact`. Choose this package when you write a backend with a different summarizer — a fixed template or a remote service — or when you build something that triggers condensation programmatically. Do not mount it alone: without a backend nothing condenses.
+Choose `dsh-compaction-basic` when a model-written summary fits your needs: you get condensation automatically as the conversation grows, on demand through `dsh-command-compact`, and, when you mount `dsh-tool-compact`, through the model-facing `compact_context` tool. Choose this package when you write a backend with a different summarizer — a fixed template or a remote service — or when you build something that triggers condensation programmatically. Do not mount it alone: without a backend nothing condenses.
 
 ### What condensation looks like
 
@@ -37,14 +37,15 @@ When condensation runs, the selected older span of the conversation is replaced 
 
 ### Turning condensation on
 
-Mount the shipped backend to register the condensation service, and add `dsh-command-compact` for the on-demand command:
+Mount the shipped backend to register the condensation service, add `dsh-command-compact` for the on-demand command, and add `dsh-tool-compact` when the model itself should be able to condense history inside a turn:
 
 ```yaml
 - name: '@deepseek-ai/dsh-compaction-basic'
 - name: '@deepseek-ai/dsh-command-compact'
+- name: '@deepseek-ai/dsh-tool-compact'
 ```
 
-With these two rows the feature is on: the conversation condenses automatically as it grows, and `/compact` condenses immediately on request and reports how many history items were replaced. If no backend is mounted, nothing condenses and `/compact` fails; the full dependency chain for the shipped backend is in its own README.
+With the first two rows the feature is on: the conversation condenses automatically as it grows, and `/compact` condenses immediately on request and reports how many history items were replaced. The third row is opt-in and is not part of the shipped base profile: it registers `compact_context` and admits one pressure notice per turn. If no backend is mounted, nothing condenses and `/compact` fails; the full dependency chain for the shipped backend is in its own README.
 
 ### Implementing a backend
 
@@ -75,7 +76,7 @@ The seam is built on one split and three commitments:
 
 ### Service API
 
-The contract is three abstract operations a backend implements: `compactIfNeeded` for automatic `pressure` or `context-overflow` triggers, `compactNow` for one explicit on-demand reduction, and `compactRegion` for a caller-selected balanced range that excludes the initial system message. Reusable request measurement is a separate service, `ctx.tokenMeter`. The exhaustive per-operation semantics live in the [compaction subsystem reference](../../../docs/subsystems/compaction.md); the exact signatures are in [`src/index.ts`](src/index.ts).
+The contract is three abstract operations a backend implements: `compactIfNeeded` for automatic `pressure` or `context-overflow` triggers, `compactNow` for one explicit on-demand reduction, and `compactRegion` for a caller-selected balanced range that excludes the initial system message. A fourth operation, `compactWithinTurn`, is concrete: it serves a model-facing tool that calls while its own turn is open, when `compactNow` would report `busy`. Its default delegates to the pressure policy, so a backend inherits a working answer and overrides it only to condense below its own threshold; the shipped backend selects one useful range that ends before the open step. Reusable request measurement is a separate service, `ctx.tokenMeter`. The exhaustive per-operation semantics live in the [compaction subsystem reference](../../../docs/subsystems/compaction.md); the exact signatures are in [`src/index.ts`](src/index.ts).
 
 A backend that summarizes through `ctx.llm.stream()` must forward the abort signal into the call's `GenerateOptions.signal`, so an abort or fiber dispose tears down the in-flight summarization. Automatic and explicit-region brackets recover their numeric owner from the open turn; manual brackets require no open turn and stamp `turn: null`.
 
@@ -156,7 +157,7 @@ A successful backend replacement invalidates reuse from the first shadowed histo
 
 These limits describe what condensation cannot do, regardless of which backend is loaded; they are the current package constraints.
 
-- **Human command, not a model tool** — condensation is triggered by the `/compact` command and by automatic pressure; no model-facing compaction tool is registered.
+- **No model tool in this package** — condensation is triggered by the `/compact` command, by automatic pressure, and by the `compact_context` tool that `dsh-tool-compact` registers; this Service Definition registers no tool, so a composition chooses whether the model may call it.
 - **Some single-unit overflow is out of contract** — balanced summary compaction cannot split one indivisible unit. The optional pruning companion can still repair a closed tool pair when text-bearing tool-result bulk is removable; a large non-tool node or a tool unit whose non-prunable remainder is oversized cannot be compacted.
 - **An envelope that alone approaches the window is not surface-compaction work** — condensing conversation history cannot make required system instructions or tool schemas fit a smaller window.
 
@@ -168,7 +169,7 @@ These limits describe what condensation cannot do, regardless of which backend i
 
 This Dev Note is working context for maintainers and is explicitly non-authoritative; shipped behavior lives in the sections above, the package code, and the linked Agent Notes.
 
-- **Model-facing tool, undecided** — compaction is human-command only. A model-facing compaction tool remains an open question; it would need its own schema and interaction with the existing command path.
+- **Model-facing tool** — `dsh-tool-compact` ships the `compact_context` tool over `compactWithinTurn`; the seam stays tool-free so a composition without it keeps condensation human-command and automatic only.
 - **Template and remote backends, undecided** — the `SummaryResult` contract already carries an unmarked `rawOutput` variant for summarizers that do not identify a call through `ctx.llm.stream()`, but no such backend ships.
 - **Range arguments for `/compact`, undecided** — the argument-free form keeps behavior stable across command adapters; explicit range endpoints stay the programmatic `compactRegion()` path.
 

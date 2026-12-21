@@ -184,6 +184,36 @@ export abstract class CompactionEngine extends Service {
     agent: CompactionAgentContext,
     signal?: AbortSignal,
   ): Promise<CompactionResult>
+
+  /**
+   * Explicitly compact one useful balanced range of the open turn's history now,
+   * regardless of automatic pressure thresholds. Unlike {@link compactNow}, it runs
+   * while the agent is active: a model-facing tool calls it between its own tool
+   * call and result, so the open step that requested it stays outside the selected
+   * range, and surface nodes appended outside that span while the summary runs do
+   * not invalidate the result. The bracket is written inside the open turn as a
+   * `current-turn` owner, never as a standalone marker pair, and no durability
+   * checkpoint is requested.
+   *
+   * The default implementation applies the automatic pressure policy through
+   * {@link compactIfNeeded}, so it honors the backend's own threshold and returns
+   * `null` below it. A backend that can reduce history below that threshold
+   * overrides this operation.
+   *
+   * @param agent - active agent whose open turn owns the compaction bracket.
+   * @param signal - cancellation scoped to this compaction request.
+   * @returns the compaction result, or `null` when no safe useful range exists.
+   * @throws {@link ManualCompactionError} with code `busy` while another compaction
+   * is active; a changed selected span, a summarization or shrink failure, a commit
+   * failure, or an aborted request propagates its own error. Failed attempts remain
+   * visible in the log.
+   */
+  compactWithinTurn(
+    agent: CompactionAgentContext,
+    signal: AbortSignal,
+  ): Promise<CompactionResult | null> {
+    return this.compactIfNeeded(agent, 'pressure', signal)
+  }
 }
 
 export default CompactionEngine

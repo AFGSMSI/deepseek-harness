@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for 2026-12-21-model-facing-compaction-tool.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/feature/2026-12-21-model-facing-compaction-tool.md
+/agent-note-model-facing-compaction-through-compactwithinturn:
+  en: 427a38b4a7559888
+  zh: 015c249e29e9e5f0
+/agent-note-model-facing-compaction-through-compactwithinturn/problem:
+  en: 5be75b976662f5dd
+  zh: caa553719341176d
+/agent-note-model-facing-compaction-through-compactwithinturn/decision:
+  en: 1d5dba90dad236aa
+  zh: 4e4f86b4997abfbf
+/agent-note-model-facing-compaction-through-compactwithinturn/alternatives-considered:
+  en: 07b11cc34f9d8754
+  zh: 905d3f8e863c9821
+/agent-note-model-facing-compaction-through-compactwithinturn/consequences:
+  en: 7f977edb6c1beb9f
+  zh: 81c74d6aaf76f163
+/agent-note-model-facing-compaction-through-compactwithinturn/testing:
+  en: e9fdf25c98160f75
+  zh: bcce77f1d343e81c

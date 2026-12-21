@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Outil de compactage du contexte",
+    "description": "Permet au modèle de condenser l'historique antérieur en un point de contrôle résumé lorsque l'utilisation du contexte atteint une proportion configurée."
+  }
+}

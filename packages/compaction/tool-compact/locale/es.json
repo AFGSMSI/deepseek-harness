@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Herramienta de compactación de contexto",
+    "description": "Permite al modelo condensar el historial anterior en un punto de control resumido cuando el uso del contexto alcanza una proporción configurada."
+  }
+}

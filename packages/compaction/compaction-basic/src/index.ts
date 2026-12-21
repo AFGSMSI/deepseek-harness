@@ -427,6 +427,38 @@ export class BasicCompactionEngine extends CompactionEngine {
   }
 
   /**
+   * Force one useful compaction inside the open turn, below the pressure
+   * threshold and without a retained tail, so the range ends at the balanced
+   * boundary before the open step that requested it. The selected span must stay
+   * stable while the summary runs; nodes appended after it do not invalidate the
+   * result.
+   * @param agent - active agent whose open turn owns the compaction bracket.
+   * @param signal - cancellation scoped to this compaction request.
+   * @returns the committed result, or `null` when no safe useful range exists.
+   */
+  override async compactWithinTurn(
+    agent: Agent,
+    signal: AbortSignal,
+  ): Promise<CompactionResult | null> {
+    signal.throwIfAborted()
+    const range = selectCompactableRange(
+      agent.session,
+      this.ctx.tokenMeter.measure(agent.session),
+      0,
+    )
+    if (range === null) return null
+    return compactSurfaceRegion(
+      this.regionDependencies(),
+      agent.session,
+      range.start,
+      range.end,
+      agent,
+      { owner: 'current-turn', stability: 'selected-span' },
+      signal,
+    )
+  }
+
+  /**
    * Force one useful idle-session compaction below the pressure threshold, and
    * resolve only after its standalone marker pair is durably checkpointed.
    * @param agent - idle agent whose next-turn admission this call reserves.

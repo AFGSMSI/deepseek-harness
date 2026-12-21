@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Kontext-Komprimierungswerkzeug",
+    "description": "Ermöglicht dem Modell, älteren Verlauf in einen Zusammenfassungs-Checkpoint zu verdichten, sobald die Kontextauslastung einen konfigurierten Anteil erreicht."
+  }
+}

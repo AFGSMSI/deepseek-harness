@@ -29,7 +29,7 @@ kind: "package-reference"
 
 ### 何时选择
 
-当模型撰写的摘要符合需求时，选择 `dsh-compaction-basic`：会话增长时自动压缩，并可通过 `dsh-command-compact` 按需压缩。当你需要不同的摘要方式——固定模板或远程服务——或构建以编程方式触发压缩的组件时，选择本包。不要单独挂载它：没有后端就什么都不会压缩。
+当模型撰写的摘要符合需求时，选择 `dsh-compaction-basic`：会话增长时自动压缩，可通过 `dsh-command-compact` 按需压缩，并在挂载 `dsh-tool-compact` 后可通过面向模型的 `compact_context` 工具压缩。当你需要不同的摘要方式——固定模板或远程服务——或构建以编程方式触发压缩的组件时，选择本包。不要单独挂载它：没有后端就什么都不会压缩。
 
 ### 压缩后会发生什么
 
@@ -37,14 +37,15 @@ kind: "package-reference"
 
 ### 启用压缩
 
-挂载随附后端以注册压缩服务，并添加 `dsh-command-compact` 获得按需命令：
+挂载随附后端以注册压缩服务，添加 `dsh-command-compact` 获得按需命令，并在希望模型自己能在轮次内压缩历史时添加 `dsh-tool-compact`：
 
 ```yaml
 - name: '@deepseek-ai/dsh-compaction-basic'
 - name: '@deepseek-ai/dsh-command-compact'
+- name: '@deepseek-ai/dsh-tool-compact'
 ```
 
-有了这两行配置，功能即已开启：会话增长时自动压缩，`/compact` 收到请求后立即压缩并报告替换了多少历史项。如果未挂载后端，什么都不会压缩，`/compact` 也会失败；随附后端的完整依赖链见其自身 README。
+有了前两行配置，功能即已开启：会话增长时自动压缩，`/compact` 收到请求后立即压缩并报告替换了多少历史项。第三行为可选接入，不属于随附 base profile：它注册 `compact_context`，并允许每轮注入一次压力提示。如果未挂载后端，什么都不会压缩，`/compact` 也会失败；随附后端的完整依赖链见其自身 README。
 
 ### 实现后端
 
@@ -75,7 +76,7 @@ kind: "package-reference"
 
 ### 服务 API
 
-该约定是后端实现的三个抽象操作：`compactIfNeeded` 针对自动 `pressure` 或 `context-overflow` 触发，`compactNow` 进行一次显式按需缩减，`compactRegion` 针对调用方选择的平衡范围，不含初始系统消息。可复用的请求测量是独立服务 `ctx.tokenMeter`。穷尽式逐操作语义见[压缩子系统参考](../../../docs/subsystems/compaction.zh.md)；精确签名见 [`src/index.ts`](src/index.ts)。
+该约定是后端实现的三个抽象操作：`compactIfNeeded` 针对自动 `pressure` 或 `context-overflow` 触发，`compactNow` 进行一次显式按需缩减，`compactRegion` 针对调用方选择的平衡范围，不含初始系统消息。第四个操作 `compactWithinTurn` 是具体实现：它服务于在自身轮次仍打开时调用的面向模型的工具，此时 `compactNow` 会报告 `busy`。其默认实现委托给压力策略，因此后端无需改动即可得到可用答案，仅在希望低于自身阈值也压缩时覆写；随附后端选择一个在打开步骤之前结束的可用范围。可复用的请求测量是独立服务 `ctx.tokenMeter`。穷尽式逐操作语义见[压缩子系统参考](../../../docs/subsystems/compaction.zh.md)；精确签名见 [`src/index.ts`](src/index.ts)。
 
 通过 `ctx.llm.stream()` 摘要的后端必须将 signal 转发到调用的 `GenerateOptions.signal`，因此 abort 或 fiber dispose（资源释放）会停止进行中的摘要。自动和显式范围标记对会从打开的轮次恢复其数字形式归属；手动标记对不要求存在打开的轮次，并标记 `turn: null`。
 
@@ -156,7 +157,7 @@ kind: "package-reference"
 
 这些限制说明无论加载哪个后端，压缩都无法做到的事；它们是当前包约束。
 
-- **面向用户的命令，而非模型工具**——压缩由 `/compact` 命令与自动压力触发；不会注册面向模型的压缩工具。
+- **本包不含模型工具**——压缩由 `/compact` 命令、自动压力以及 `dsh-tool-compact` 注册的 `compact_context` 工具触发；本 Service Definition 不注册任何工具，由组合决定模型是否可以调用它。
 - **部分单元溢出不在约定内**——平衡摘要压缩无法拆分一个不可分单元。当闭合工具对中可移除的主要部分是承载文本的工具结果时，可选剪枝配套服务仍可修复该工具对；无法压缩大型非工具节点，或不可剪枝剩余部分过大的工具单元。
 - **单独接近窗口大小的 envelope 不属于表层压缩工作**——归并对话历史无法让必要系统指令或工具 schema 适应更小的窗口。
 
@@ -168,7 +169,7 @@ kind: "package-reference"
 
 本开发备注是维护者的工作上下文，明确不具权威性；已交付行为以上文、包代码与所链接的 Agent Note 为准。
 
-- **面向模型的工具，尚未决定**——压缩目前仅限用户命令。面向模型的压缩工具仍是开放问题；它需要自己的 schema，并与现有命令路径协调。
+- **面向模型的工具**——`dsh-tool-compact` 基于 `compactWithinTurn` 提供 `compact_context` 工具；本 seam 不含工具，因此未挂载它的组合只保留用户命令与自动压缩。
 - **模板与远程后端，尚未决定**——`SummaryResult` 约定已带有未标记的 `rawOutput` 变体，供不通过 `ctx.llm.stream()` 识别调用的摘要器使用，但此类后端尚未随附。
 - **`/compact` 的范围参数，尚未决定**——无参数形式使各命令适配器的行为保持稳定；显式选区端点仍由编程接口 `compactRegion()` 处理。
 

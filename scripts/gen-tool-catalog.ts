@@ -35,6 +35,7 @@ import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
 import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
 import WorkingDirectory from '@deepseek-ai/dsh-working-directory'
 import * as ToolSessionControl from '@deepseek-ai/dsh-tool-session-control'
+import * as ToolCompact from '@deepseek-ai/dsh-tool-compact'
 import * as ToolWorktree from '@deepseek-ai/dsh-experimental-tool-worktree'
 import { AttachmentStore } from '@deepseek-ai/dsh-attachment'
 import type { ImageAttachmentLimits, ImageAttachmentRef, SaveImageAttachment, StoredImageAttachment } from '@deepseek-ai/dsh-attachment'
@@ -240,6 +241,21 @@ const TOOL_PACKAGES: ToolPackage[] = [
       await ctx.plugin(ToolSessionControl)
     },
     note: 'The dsh-web-app bundle mounts this package on a disabled row; the Web Session controller activates each target.',
+  },
+  {
+    pkg: '@deepseek-ai/dsh-tool-compact',
+    dir: 'tool-compact',
+    source: 'packages/compaction/tool-compact/src/index.ts',
+    requires: ['ctx.tools', 'ctx.compaction', 'ctx.tokenMeter', 'ctx.llm', 'a calling Agent'],
+    writes: ['tool/call', 'compaction/start + compaction/summary + compaction/end with owner current-turn', 'tool/result', 'user/message pressure reminder while remind is true'],
+    async mount(ctx) {
+      // Schema harvest never measures a session or reaches the compaction seam, so every dependency is an empty stub.
+      ctx.provide('compaction', {} as Context['compaction'])
+      ctx.provide('tokenMeter', {} as Context['tokenMeter'])
+      ctx.provide('llm', {} as Context['llm'])
+      await ctx.plugin(ToolCompact)
+    },
+    note: 'compact_context compacts only when the latest routed request reaches thresholdRatio of the declared context window (or force is true), and it runs inside the open turn instead of waiting for idle. With remind enabled, one notice per turn tells the model when usage reaches the threshold.',
   },
   {
     pkg: '@deepseek-ai/dsh-plugin-manager',

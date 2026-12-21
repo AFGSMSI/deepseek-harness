@@ -5694,6 +5694,31 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@deepseek-ai/dsh-tool-bash-persistent -->
 
+<!-- BEGIN GENERATED config-catalog:@deepseek-ai/dsh-tool-compact -->
+<a id="deepseek-aidsh-tool-compact"></a>
+
+## `@deepseek-ai/dsh-tool-compact`
+
+- `inject`: `tools` · `compaction` · `tokenMeter` · `llm`
+- `source`: [`packages/compaction/tool-compact/src/index.ts`](../packages/compaction/tool-compact/src/index.ts)
+
+```ts config-catalog
+/**
+ * Plugin config, validated by the same-named schemastery schema plus the
+ * load-time range check in {@link resolveConfig}.
+ */
+export interface Config {
+  /**
+   * Fraction of the routed model's context window at which the tool compacts
+   * and the reminder appears (default 0.7). Must be greater than 0 and at most 1.
+   */
+  thresholdRatio?: number
+  /** Admit one reminder per turn once usage reaches `thresholdRatio` (default true). */
+  remind?: boolean
+}
+```
+<!-- END GENERATED config-catalog:@deepseek-ai/dsh-tool-compact -->
+
 <!-- BEGIN GENERATED config-catalog:@deepseek-ai/dsh-tool-document -->
 <a id="deepseek-aidsh-tool-document"></a>
 
